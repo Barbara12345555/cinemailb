@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.cdnfonts.com/css/aspekta');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #BFF549;
+  --color-background-dark: #0D0D0D;
+  --color-surface-dark: #121212;
+  --color-border-dark: #262626;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-aspekta: 'Aspekta', sans-serif;
+
+  --radius-card: 20px;
+  --radius-button: 9999px;
+  --radius-element: 16px;
+}
+
+@layer components {
+  .grid-bg {
+    background-size: 40px 40px;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+  .glow-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glow-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-4px);
+  }
+  .pill-btn {
+    @apply px-10 py-4 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300;
+  }
+  .video-glow {
+    box-shadow: 0 0 50px -12px rgba(191, 245, 73, 0.2);
+  }
+  
+  .carousel-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 30s linear infinite;
+  }
+  .carousel-track:hover {
+    animation-play-state: paused;
+  }
+  
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 12px)); } /* 12px is half the gap */
+  }
+}
+
+body {
+  @apply bg-background-dark text-gray-100 font-sans antialiased;
+}
